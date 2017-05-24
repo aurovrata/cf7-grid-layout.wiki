@@ -1,7 +1,11 @@
 # CF7 Smart Grid Documentation
 
 The CF7 Smart Grid is a WordPress plugin extension to the Contact Form 7 plugin which allows you to build complex forms.
-The CF7 form editor page is now replaced by the WP core `post.php` page for custom posts.  It offers a UI grid building tool as well as a CodeMirror html editor with colour highlighted markup for both html as well as CF7 tags.  You can add new rows with the '+' button in the row controls, delete with the 'bin' button which only appears on the 2nd row onwards. You can re-order rows with the 'crosshair' button and you can edit the row with the 'pencil' button.  Similarly you can add columns with the '+' button on the column controls, delete with the 'bin' button (only available on the 2nd column onwards), rearrange columns within a row using the 'crosshairs' button, and edit a column using the 'pencil' button.  This plugin also introduces CF7 Form Type taxonomy to organise your forms.
+
+The CF7 form editor page is now replaced by the WP core `post.php` page for custom posts.  
+
+It offers a UI grid building tool as well as a CodeMirror html editor with colour highlighted markup for both html as well as CF7 tags.  
+
 ![cf7 smart grid](https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/screenshots/screenshot-1.png)
 It brings the following functionality to Contact Form 7 plugin,
 
