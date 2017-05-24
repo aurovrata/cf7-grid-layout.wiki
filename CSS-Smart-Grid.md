@@ -1,5 +1,14 @@
 ## Creating Grids
 The plugin uses a UI interface that allows you to build a complex grid (table) layout for your forms.
+
+You can add new rows with the '+' button in the row controls, delete with the 'bin' button which only appears on the 2nd row onwards. 
+
+You can re-order rows with the 'crosshair' button and you can edit the row with the 'pencil' button.  
+
+Similarly you can add columns with the '+' button on the column controls, delete with the 'bin' button (only available on the 2nd column onwards), rearrange columns within a row using the 'crosshairs' button, and edit a column using the 'pencil' button.  
+
+This plugin also introduces CF7 Form Type taxonomy to organise your forms.
+
 ![cf7 smart grid](https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/screenshots/screenshot-1.png) 
 
 ### CodeMirror HTML Editor
