@@ -1,0 +1,2 @@
+A row can be converted into a collapsible section to sections of the forms to be closed like an accordion tab.
+![accordion](https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/screenshots/screenshot-14.png)
