@@ -1,7 +1,16 @@
+## Creating Grids
+The plugin uses a UI interface that allows you to build a complex grid (table) layout for your forms.
+![cf7 smart grid](https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/screenshots/screenshot-1.png) 
+
+### CodeMirror HTML Editor
+It also provides a CodeMirror ([codemirror.net](https://codemirror.net/)) colour syntax html editor, providing syntax highlighting for CF7 form tags.
+![codemirror](https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/screenshots/screenshot-2.png)
+
+## Responsive CSS Grid
 The [CSS Smart Grid](https://css.gd/) plugin uses css styling to build table structures (rows and columns) in a smart and intuitive way. The CSS Smart Grid builds rows using a 12 cell column structure across the width of a row. These cells can be as small as 1/12th of a row width, and can also be indented by multiple 1/12th widths of a row. The [following diagram](https://css.gd/demo.html) illustrates this cell structures that can be built in a row.
 ![The CSS Smart Grid Layout]( https://raw.githubusercontent.com/aurovrata/cf7-grid-layout/master/assets/css.gs/css-smart-grid.png )
 
-## How to Use It
+### How to Use It
 
 The CF7 Smart Grid Plugin loads all css smart grid plugin by default for all forms.  However, by understanding the way the css classes are used you can create even richer layouts than what the CF7 Smart Grid UI allows you to build.
 
