@@ -4,8 +4,10 @@ Here are some ideas on how to improve this plugin in the future,
 
 2. Custom themes for form cells.  The current form has a css styling that is pretty much fixed and can be overwritten by developers, but it would be nice to offer a separate theming page, where the layout of a label/infotip/field and be setup and designed to replicate on the front-end form.
 
-3. Better UI grid designer.  Ideally a Javascript wizard is needed to redesign this and make the drag & drop interface smoother, and the overall layout of columns/rows less cluttered.
+3. Better UI grid designer.  Ideally a Javascript wizard is needed to redesign this and make the drag & drop interface smoother, and the overall layout of columns/rows less cluttered.  There is 2 possible drag & drop js UI grid plugins to explore, [Muuri](https://github.com/haltu/muuri) and [Gridstack.js](https://github.com/gridstack/gridstack.js) both of which allows for nested grids
 
 4. better tracking of tabs/tables/toggles/collapsible sections/subforms/dynamic dropdowns/select2/nice-select.  tracking the various aspects of the Smart Grid forms which require javascript/css loading on the front end would allow for better optimised front-end loading.  Currently most of these are loaded by default.
 
 5. Better integration with popular CF7 extensions.
+
+6. A Vue JS2 enabled form extension.  Reactive frameworks such as Vue JS use reactive fields/properties to validate/update forms on the client side and submit the values using the REST api.  Integration with the CF7 Grid layout requires a re-formatting of the html structure (currently handled by the field modules in the cf7 plugin itself) for each field type and an ability to extend the validation of each field.  submission via the rest api is already enabled on teh cf7 plugin.  Integration with the plugin Post My CF7 plugin by using a direct REST POST to the wp-json core api would allow for a more efficient saving/mapping of the submitted fields to WP posts.
