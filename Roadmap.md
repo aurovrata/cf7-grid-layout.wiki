@@ -14,3 +14,6 @@ Here are some ideas on how to improve this plugin in the future,
 6. A Vue JS2 enabled form extension.  Reactive frameworks such as Vue JS use reactive fields/properties to validate/update forms on the client side and submit the values using the REST api.  Integration with the CF7 Grid layout requires a re-formatting of the html structure (currently handled by the field modules in the cf7 plugin itself) for each field type and an ability to extend the validation of each field.  submission via the rest api is already enabled on teh cf7 plugin.  Integration with the plugin Post My CF7 plugin by using a direct REST POST to the wp-json core api would allow for a more efficient saving/mapping of the submitted fields to WP posts.
 
 7. Move js scripts to ES6, v4 now has ES6 declarations for dashboard loaded scripts.  v5 will have ES6 declarations on the front-end scripts.
+
+8. ~~Setup tutorial helper page in teh dashboard with links to videos and tutorials.~~  
+as of v4 this is now implemented.
