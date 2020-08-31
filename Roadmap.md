@@ -17,3 +17,10 @@ Here are some ideas on how to improve this plugin in the future,
 
 8. ~~Setup tutorial helper page in teh dashboard with links to videos and tutorials.~~  
 as of v4 this is now implemented.
+
+9. Enable plugin compatibility with a caching/minify plugin that make use of the [Minify library](https://github.com/matthiasmullie/minify) such as:
+* [Merge + Minify + Refresh](https://wordpress.org/plugins/merge-minify-refresh/) 
+* [WP Super Minify](https://wordpress.org/plugins/wp-super-minify/)
+* [Fast Velocity Minify](https://wordpress.org/plugins/fast-velocity-minify/) (comparison [test](https://themeisle.com/blog/wordpress-minify-plugins/))
+ 
+alternative minify plugin is to look at [W3 total Cache](https://wordpress.org/plugins/w3-total-cache/) which uses this [minify](https://github.com/mrclay/minify) library as documented [here](https://github.com/W3EDGE/w3-total-cache/wiki/FAQ:-General).
