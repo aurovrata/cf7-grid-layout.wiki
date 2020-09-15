@@ -22,5 +22,7 @@ as of v4 this is now implemented.
 * [Merge + Minify + Refresh](https://wordpress.org/plugins/merge-minify-refresh/) 
 * [WP Super Minify](https://wordpress.org/plugins/wp-super-minify/)
 * [Fast Velocity Minify](https://wordpress.org/plugins/fast-velocity-minify/) (comparison [test](https://themeisle.com/blog/wordpress-minify-plugins/))
+
+10. Improve dashboard editor with try/catch error blocks to ensure editor is loaded properly, else display useful message.
  
 alternative minify plugin is to look at [W3 total Cache](https://wordpress.org/plugins/w3-total-cache/) which uses this [minify](https://github.com/mrclay/minify) library as documented [here](https://github.com/W3EDGE/w3-total-cache/wiki/FAQ:-General).
