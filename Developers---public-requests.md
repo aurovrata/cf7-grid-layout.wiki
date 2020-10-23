@@ -17,9 +17,9 @@ The CF7 plugin limits validation to the accepted values in a given HTML field, a
 The Smart Grid gives users another level of validation, namely cross-field validation, allowing a given field value to be validated in the light of the entire submitted data set, this allowing inter-field dependency checks.
 
 This is done using the following filter,
-
-`add_filter( 'cf7sg_validate_submission','validate_field_submission',10,3);`
-
+```php
+add_filter( 'cf7sg_validate_submission','validate_field_submission',10,3);
+```
 a helper code is available from the admin form editor page.
 
 The smart Grid processes the submitted data beyond the CF7 processing for repetitive fields.
@@ -29,86 +29,61 @@ The plugin enables repetitive fields within table structures as well as within t
 Furthermore, the plugin allows for table structures to appear within tabs, therefore such fields are processed into 2 dimensional arrays.
 
 The plugin track each table field as,
-
-`<table-field-name>  //the field in the first row, 0 base.`
-
-`<table-field-name>_row-1 //the field on the 2nd row`
-
-`<table-field-name>_row-2 //for the 3rd row and so on`
-
+```
+<table-field-name>  //the field in the first row, 0 base.
+<table-field-name>_row-1 //the field on the 2nd row
+<table-field-name>_row-2 //for the 3rd row and so on
+```
 For tabulated fields,
-
-`<tab-field-name>  //the field in the first tab, 0 base.`
-
-`<tab-field-name>_tab-1  //the 2nd tab.`
-
-`<tab-field-name>_tab-2  //the 3rd tab, and so on`
-
+```
+<tab-field-name>  //the field in the first tab, 0 base.
+<tab-field-name>_tab-1  //the 2nd tab.
+<tab-field-name>_tab-2  //the 3rd tab, and so on
+```
 for tables that within tabulated sections,
 
-`<tab-table-field-name>  //the field in the first row in the first tab, 0 base.`
-
-`<tab-table-field-name>_tab-1  //the first row in the 2nd tab.`
-
-`<tab-table-field-name>_tab-1_row-1  //the 2nd row in the 2nd tab.`
-
-`<tab-table-field-name>_tab-2_row-3  //the 4th row in the 3rd tab, and so on`
+```
+<tab-table-field-name>  //the field in the first row in the first tab, 0 base.
+<tab-table-field-name>_tab-1  //the first row in the 2nd tab.
+<tab-table-field-name>_tab-1_row-1  //the 2nd row in the 2nd tab.
+<tab-table-field-name>_tab-2_row-3  //the 4th row in the 3rd tab, and so on
+```
 
 When these fields are submitted and processed by the plugin, the row/tab suffix is preserved as the key of an associative array.  This permits cross-validation of fields (within the same row/same tab) as explained in the previous section.
 
 The processed data fields are stored in the CF7 form submission object, and can be accessed once the form has been successfully validated which will trigger the `wpcf7_before_send_mail` hook,
 
-`add_action('wpcf7_before_send_mail', 'track_cf7sg_submissions');`
-
-`function track_cf7sg_submissions($form){`
-
-`  $submitted = WPCF7_Submission::get_instance();`
-
-`  $data = $submitted->get_posted_data();`
-
-`  print_r($data);`
-
-`}`
+```php
+add_action('wpcf7_before_send_mail', 'track_cf7sg_submissions');
+function track_cf7sg_submissions($form){
+  $submitted = WPCF7_Submission::get_instance();
+  $data = $submitted->get_posted_data();
+  print_r($data);
+}
+```
 
 will print the following,
 
-`Array(`
-
-`[<table-field-name>] => Array(`
-
-`  [] => ...//value of the field in the first row.`
-
-`  [_row-1] => ... //value of the field in the 2nd row.`
-
-`),`
-
-`[<tab-field-name>] => Array(`
-
-`  [] => ...//value of the field in the first tab.`
-
-`  [_tab-1] => ... //value of the field in the 2nd tab.`
-
-`),`
-
-`[<tab-table-field-name>] => Array(`
-
-`  [] => Array(`
-    
-`     [] =>  ...//value of the field in the first row of the first tab.`
-
-`     [_row-1] =>  ...//value of the field in the 2nd row of the first tab.`
-
-`  ),`
-
-`  [_tab-1] => Array(`
-
-`     [] => ... //value of the field in the first row of the 2nd tab.`
-
-`     [_row-1] =>  ...//value of the field in the 2nd row of the 2nd tab.`
-
-`  ),`
-
-`),`
-
-`)`
+```
+Array(
+[<table-field-name>] => Array(`
+  [] => ...//value of the field in the first row.
+  [_row-1] => ... //value of the field in the 2nd row.
+),
+[<tab-field-name>] => Array(
+  [] => ...//value of the field in the first tab.
+  [_tab-1] => ... //value of the field in the 2nd tab.
+),
+[<tab-table-field-name>] => Array(
+  [] => Array(
+     [] =>  ...//value of the field in the first row of the first tab.
+     [_row-1] =>  ...//value of the field in the 2nd row of the first tab.
+  ),
+  [_tab-1] => Array(
+     [] => ... //value of the field in the first row of the 2nd tab.
+     [_row-1] =>  ...//value of the field in the 2nd row of the 2nd tab.
+  ),
+),
+)
+```
 
