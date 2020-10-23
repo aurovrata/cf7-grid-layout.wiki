@@ -1,7 +1,3 @@
-The following are various notes for developers looking to build extensions for this plugin.
-
-As and when a developer reaches out to me on the plugin forum for information, I will update this page, slowly building up the documentation.
-
 # Form pre-load request
 ... _watch this space_ ...
 # Form client-side JS, HTML, CSS
