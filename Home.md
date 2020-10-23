@@ -16,5 +16,13 @@ It brings the following functionality to Contact Form 7 plugin,
 5. [CF7 form re-usability](https://github.com/aurovrata/cf7-grid-layout/wiki/Reusing-existing-forms): create sub-forms and reuse them in other forms to increase productivity and maintainability.
 6. [Dynamic select dropdown fields](https://github.com/aurovrata/cf7-grid-layout/wiki/Dynamic-select-dropdown-fields): a new tag to create dynamic lists from a taxonomy, existing posts, or custom list using a hook.
 
+# For developers
+The following are various notes for developers looking to build extensions for this plugin.
+
+As and when a developer reaches out to me on the plugin forum for information, I will update this page, slowly building up the documentation.
+
+Notes on [public request](https://github.com/aurovrata/cf7-grid-layout/wiki/Developers---public-requests) process
+
+Notes on [admin request](https://github.com/aurovrata/cf7-grid-layout/wiki/Developers---admin-requests) process
 
 
