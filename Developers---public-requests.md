@@ -1,7 +1,36 @@
 # Form pre-load request
 ... _watch this space_ ...
 # Form client-side JS, HTML, CSS
+
+## JS Events fired on the front-end.
+
+### Form ready event
+
+ ```js
+$('.cf7-smart-grid form.wpcf7-form').on( 'cf7SmartGridReady', function(e){
+    let $form = $(this); //$jquery form object.
+    //instantiate your fields here.
+  });
+```
+### Slider multi-step form event
+```js
+$('.cf7-smart-grid  form.wpcf7-form').on( 'sgSlideChange','.cf7sg-slider-section', function(e){
+    //slide indexes are 0 based.
+    //e['current'] holds the index of the current slide
+    //e['last'] holds the index of the last slide.
+    //you can add a CSS id to each div.container.cf7sg-collapsible elements
+    //  whithin the div.cf7sg-slider-section element to uniquely identify each slide $slide.attr('id');
+    // $form is the form jquery object.
+    let $form = $(e.delegateTarget), $slider=$(this), $slide = $(e.target),
+        current = e.current, last = e.last;
+  });
+```
+in case your field needs to be instantiated/configured once visible, then make sure you do so on slide change and test to see if your field i visible `$field.is(':visible');` on the new slide.
+
+There are several other events which will be documented here.  For now please [reach out to me](https://github.com/aurovrata/cf7-grid-layout/issues) if you need more info.
+
 ... _watch this space_ ...
+
 # Form submission request
 NOTE: The CF7 plugin uses a custom REST api request point to submit the form.  This has some limitation as well as obvious advantages.
 ## Logged-in users not accessible.
@@ -22,7 +51,7 @@ add_filter( 'cf7sg_validate_submission','validate_field_submission',10,3);
 ```
 a helper code is available from the admin form editor page.
 
-The smart Grid processes the submitted data beyond the CF7 processing for repetitive fields.
+### The smart Grid processes the submitted data beyond the CF7 processing for repetitive fields.
 
 The plugin enables repetitive fields within table structures as well as within tabulated sections.  (See this [video tutorial](https://www.youtube.com/watch?v=mcC36e69-eM) for more information).  Each field within these structures are processed into arrays.
 
