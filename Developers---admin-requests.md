@@ -12,7 +12,7 @@ The Smart Grid ensures that all JS/CSS resources are loaded only on the relevant
 
 `cf7sg_enqueue_admin_table_scripts` action fired when scripts are loaded on the form table page
 
-# Pointers 
+# Admin Pointers 
 
 the Smart grid has a number of dismissible [pointers](https://wptavern.com/create-your-own-custom-pointers-in-the-wordpress-admin) to help users identify new functionality on a page.  It also has a filter for developers to add their own pointers when adding additional components on the form admin pages,
 
@@ -47,3 +47,24 @@ the `$content` is an HTML script to print in the pointer card, for example,
 `left` and `center` parameters indicate where the arrow of the pointer is to be placed and determines how the card is oriented on the screen.  options are `left|right` and `top|center|bottom` respectively.
 
 Finally the long string in the last parameter is the CSS selector to be used to identify the element to which the arrow of the pointer should point to. 
+
+# Saving form attributes
+
+In the CF7 plugin there are several ways to hook into the form saving process from the admin editor page.  However, one should adhere to WordPress standards where possible which is the practice of this plugin.
+
+Using the WordPress `save_post_{$post_type}` action works well when extending the CF7 plugin, as although the plugin does not leverage he core post.php admin page to update form posts, it nonetheless calls `wp_update_post()` function to save the post to the DB which itself triggers the action.
+
+However, this is causes a double call to this action when extending the Smart Grid plugin.  The Smart Grid disables the CF7 custom admin page and instead uses the WordPress core `post.php` page to edit form posts.  This leads the the save post action being fired twice, once by the WP core page request, and once by the CF7 plugin, it's saving function is incurred by the Smart Grid plugin in order to ensure it saves all its attributes (the Smart Grid only saves its custom attributes).
+
+The Smart Grid fires the `cf7sg_save_post` action with the same parameters as the WP `save_post` action in order to remedy to this issue.  Hence you can do something like this to save any custom form attributes set by your plugin,
+
+```php
+add_action('admin_init', function(){
+  if(is_plugin_active('cf7-grid-layout/cf7-grid-layout.php')){
+    add_action('cf7sg_save_post', 'save_form_post'), 10,3);
+  }else{
+    add_action('save_post_wpcf7_contact_form', 'save_post_mapping', 10,3);
+  }
+});
+```
+the function `is_plugin_active()` in only activate once WP core is initialised, hence the conditional hooking must be done on `admin_init` rather than at the time your plugin is loaded.
