@@ -89,3 +89,72 @@ the additional attributes in the 2nd array are rendered as checkboxes and expect
 4. Enable nesting of lists - set using the method `allow_nesting()`.  Nesting in the dynamic dropdown field is by default disabled due to the limitations of the HTML `<select/>` field, however, this is enabled in the dynamic checkbox registration and allows for hierarchical representation of taxonomy lists. 
 
 ### Register additional script/style sources 
+
+When a form is saved in teh admin editor, the following filter is fired,
+
+```php
+add_filter('cf7sg_save_dynamic_list_form_classes', 'save_dynamic_list_form_classes',10,3);
+/*
+ * these classes are passed in a front-end action hook when the form is being loaded on a page, 
+ * allowing you to enqueue the required sources for this form.
+ * @param Array $form_classes is an array of classes to be added to the Smart Grid HTML form wrapper element.
+ * @param WPCF7_Tag $tag is the dynamic field tag used in the current form.
+ */
+function save_dynamic_list_form_classes($form_classes, $tag, $form_id){
+  //use the $tag classes and other attributes to determine how the tag is parametrised and which classes to add to the form.
+  return $form_classes;
+}
+```
+
+to see an example of this, see the method `save_dynamic_list_form_classes()` in the file `admin/class-cf7-grid-layout-admin.php`.
+
+### Build the HTML field
+
+on the front-end, the dynamic field HTML structure is built by hooking the following filter,
+
+```php
+/*
+* in the case of the registration of 'my_dynamic_tag' field,
+* @param String $html html to filter.
+* @param Array $attrs array of attribute key=>value pairs to be included in the html element tag.
+* @param Array $options array of value=>label pairs  of options.
+* @param Array $other_attrs array of other attributes in tag field as $attr=>true.
+* @param mixed $selected a string or an array of values that are pre-selected.
+* @return String an html string representing the input field to a=be added to the field wrapper and into the form.
+*/
+add_filter('cf7sg_my_dynamic_tag_html_field','', 10,5);
+function build_my_dynamic_tag_field( $html, $attrs, $options, $other_attrs, $selected){
+  return $html;
+}
+```
+to see an example, see the method `build_dynamic_checkbox_field()` in the file: `public/class-cf7-grid-layout-public.php`.
+
+### Register your extra resources
+
+it is important to register any extra resources (`wp_register_scruipt` / `wp_register_style`) prior to enqueue-ing them at the time of form display when the form classes are available to determine which resource needs to be enqueued.  This is because the point of execution of the form display  is too late to enqueue resources that have been pre-registered.  It is therefore important to register all possible resources (scripts and stylesheets) that any form may require.
+
+```php
+add_action('smart_grid_register_scripts', 'register_dynamic_list_scripts', 10,2);
+* @param Boolean $airplane if airplane mode is on, do not load remote scripts/styles.
+  * @param String $min set to '.min' by default, empty if in WP_DEBUG mode.
+function register_dynamic_list_scripts($airplane, $min){
+}
+```
+
+to see an example, see the method `register_dynamic_list_scripts()` in the file: `public/class-cf7-grid-layout-public.php`.
+
+### Enqueue the required resources
+
+finally when the current form is being displayed (by the CF7 plugin), the smart grid enhances the form with its own HTML wrapper and additional resources.  It fires an action for other plugins to hook and enqueue their resources based on the form classes registered when the form was last saved in the admin editor.
+
+```php
+add_action('smart_grid_enqueue_scripts', '',10,3);
+/*
+* @param String $cf7_key unique key to identify the form.
+* @param Array $atts an array of attributes passed in the CF7 shortcode, including the form id.
+* @param Array $classes an array of classes registered for this form.
+*/
+function enqueue_dynamic_list_resources($cf7_key, $atts, $classes){
+}
+```
+to see an example of this, see the anonymous function in the method `register_dynamic_list_scripts()` in the file: `public/class-cf7-grid-layout-public.php`.
